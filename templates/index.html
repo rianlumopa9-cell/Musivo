@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rekomendasi Musik</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <header class="app-header">
+            <div class="header-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="header-title">
+                <h1>Rekomendasi Musik</h1>
+            </div>
+            <div class="header-user">
+                <span>👤 {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-link">Keluar</a>
+            </div>
+        </header>
+
+        <nav class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="chat" role="tab" aria-selected="true">💬 Chat</button>
+            <button class="tab-btn" data-tab="filter" role="tab" aria-selected="false">🎚️ Filter Rekomendasi</button>
+            <button class="tab-btn" data-tab="cari" role="tab" aria-selected="false">🔎 Cari Lagu</button>
+            <button class="tab-btn" data-tab="playlist" role="tab" aria-selected="false">📁 Playlist</button>
+        </nav>
+
+        <main class="panels">
+
+            <!-- ===================== TAB: CHAT ===================== -->
+            <section class="panel active" id="panel-chat">
+
+                <div id="chat-box" class="chat-box">
+                    <div class="message bot">
+                        🤖 Halo! Ceritakan mood dan aktivitasmu, nanti akan kucarikan lagu yang cocok buatmu.
+                        <br><br>
+                        Contoh: <i>"Aku sedang sedih, mau belajar buat ujian besok"</i>
+                        <br><br>
+                        Tiap lagu bisa kamu tandai 👍 <b>Suka</b> / 👎 <b>Skip</b> supaya rekomendasi
+                        berikutnya makin sesuai, atau 💾 <b>Simpan</b> ke Playlist.
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Ketik pesan kamu, atau klik 🎤 untuk bicara..."
+                        autocomplete="off"
+                    >
+                    <button id="mic-btn" type="button" title="Bicara untuk mengisi pesan">🎤</button>
+                    <button id="send-btn">Kirim</button>
+                </div>
+
+            </section>
+
+            <section class="panel" id="panel-filter">
+
+                <p class="panel-desc">Pilih kriteria secara manual — setiap kriteria yang cocok menambah skor lagu di database lokal (semakin banyak cocok, semakin tinggi rangkingnya).</p>
+
+                <div class="filter-grid">
+                    <label>Mood
+                        <select id="f-mood"><option value="">Semua</option></select>
+                    </label>
+                    <label>Aktivitas
+                        <select id="f-aktivitas"><option value="">Semua</option></select>
+                    </label>
+                    <label>Genre
+                        <select id="f-genre"><option value="">Semua</option></select>
+                    </label>
+                    <label>Bahasa
+                        <select id="f-bahasa"><option value="">Semua</option></select>
+                    </label>
+                </div>
+
+                <button id="filter-btn" class="primary-btn">Tampilkan Rekomendasi</button>
+
+                <div id="filter-result" class="result-list"></div>
+
+            </section>
+
+            <section class="panel" id="panel-cari">
+
+                <p class="panel-desc">Cari judul lagu tertentu langsung ke YouTube (di luar database lokal).</p>
+
+                <div class="input-area">
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Ketik judul lagu, atau klik 🎤 untuk bicara..."
+                        autocomplete="off"
+                    >
+                    <button id="search-mic-btn" type="button" title="Bicara untuk mencari lagu">🎤</button>
+                    <button id="search-btn">Cari</button>
+                </div>
+
+                <div id="search-result" class="result-list"></div>
+
+            </section>
+
+            <!-- ===================== TAB: PLAYLIST ===================== -->
+            <section class="panel" id="panel-playlist">
+
+                <p class="panel-desc">Lagu yang kamu simpan lewat tombol "💾 Simpan" di tab lain. Playlist ini
+                    tersimpan di browser kamu sendiri (localStorage), tidak dikirim ke server.</p>
+
+                <div id="playlist-result" class="result-list"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

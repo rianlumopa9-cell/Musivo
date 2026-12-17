@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ "Daftar" if mode == "register" else "Masuk" }} — Rekomendasi Musik</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="auth-shell">
+
+        <div class="auth-card">
+
+            <div class="header-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <h1>{{ "Buat Akun Baru" if mode == "register" else "Masuk" }}</h1>
+            <p class="panel-desc">
+                {% if mode == "register" %}
+                    Sudah punya akun? <a href="{{ url_for('login') }}">Masuk di sini</a>.
+                {% else %}
+                    Belum punya akun? <a href="{{ url_for('register') }}">Daftar di sini</a>.
+                {% endif %}
+            </p>
+
+            {% if error %}
+                <div class="error-state">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+                <label>Username
+                    <input type="text" name="username" autocomplete="username" required
+                           value="{{ username or '' }}">
+                </label>
+
+                <label>Password
+                    <input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required>
+                </label>
+
+                {% if mode == "register" %}
+                <label>Ulangi Password
+                    <input type="password" name="password_confirm" autocomplete="new-password" required>
+                </label>
+                {% endif %}
+
+                <button type="submit" class="primary-btn">
+                    {{ "Daftar" if mode == "register" else "Masuk" }}
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
