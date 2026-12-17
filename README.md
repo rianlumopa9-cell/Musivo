@@ -118,6 +118,8 @@ http://127.0.0.1:5000
 ## 👨‍💻 Developer
 
 **Rian Febriano Lumopa**
+**Muhamad Zibran Sabili**
+**Elang Samudra**
 
 GitHub: [rianlumopa9-cell](https://github.com/rianlumopa9-cell)
 
